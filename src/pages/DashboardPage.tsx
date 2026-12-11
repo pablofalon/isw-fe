@@ -1,6 +1,8 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { useAuth } from '../auth/AuthContext';
 import { consultarIndicadores } from '../api/reportes';
+import { GraficoColumnas, GraficoTorta } from '../components/GraficoTorta';
+import { COLOR_ABIERTOS, COLOR_CERRADOS } from '../utils/graficosReporte';
 import type { Distribucion, Indicadores } from '../types/reporte';
 import './Reportes.css';
 
@@ -139,8 +141,25 @@ export function DashboardPage() {
             </div>
           </div>
           <div className="dashboard-paneles">
-            <Distribuciones titulo="Por categoría" datos={indicadores.porCategoria} />
-            <Distribuciones titulo="Por prioridad" datos={indicadores.porPrioridad} />
+            <div className="dashboard-panel">
+              <h3>Abiertos vs. cerrados</h3>
+              <GraficoTorta
+                dona
+                etiquetaCentro="tickets"
+                datos={[
+                  { clave: 'Abiertos', cantidad: indicadores.abiertos, color: COLOR_ABIERTOS },
+                  { clave: 'Cerrados', cantidad: indicadores.cerrados, color: COLOR_CERRADOS },
+                ]}
+              />
+            </div>
+            <div className="dashboard-panel">
+              <h3>Por categoría</h3>
+              <GraficoTorta datos={indicadores.porCategoria} />
+            </div>
+            <div className="dashboard-panel">
+              <h3>Por prioridad</h3>
+              <GraficoColumnas datos={indicadores.porPrioridad} />
+            </div>
             <Distribuciones titulo="Incidencias recurrentes (top 3 categorías)" datos={indicadores.recurrentes} />
           </div>
         </>
