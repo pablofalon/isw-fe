@@ -5,6 +5,7 @@ import { listarCategorias, listarOperadores, listarPrioridades } from '../api/ca
 import type { Categoria, OperadorResumen, Prioridad, TicketEstadoCodigo } from '../types/ticket';
 import type { ConsultaReporte, CriterioAgrupamiento, FormatoExportacion, Reporte } from '../types/reporte';
 import { IconFile } from '../components/icons';
+import { GraficosReporte } from '../components/GraficosReporte';
 import './Reportes.css';
 
 import { CampoFecha } from '../components/CampoFecha';
@@ -233,6 +234,7 @@ export function ReportesPage() {
               <IconFile size={14} /> Exportar reporte
             </button>
           </div>
+          <GraficosReporte grupos={reporte.grupos} titulo={nombreCriterio.toLowerCase()} />
           <table className="reportes-table">
             <thead>
               <tr>
